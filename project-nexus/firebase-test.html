@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Firebase Test</title>
+</head>
+<body>
+    <h1>Firebase Configuration Test</h1>
+    <div id="output"></div>
+    
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js';
+        import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/9.6.1/firebase-auth.js';
+        
+        const firebaseConfig = {
+            apiKey: "AIzaSyDjzcWfEONLqfuIGlgeJvyBKJgLdxlOBv8",
+            authDomain: "project-nexus-7887d.firebaseapp.com",
+            projectId: "project-nexus-7887d",
+            storageBucket: "project-nexus-7887d.appspot.com",
+            messagingSenderId: "1056123456789",
+            appId: "1:1056123456789:web:1234567890abcdef"
+        };
+        
+        const output = document.getElementById('output');
+        
+        try {
+            console.log('Testing Firebase config:', firebaseConfig);
+            const app = initializeApp(firebaseConfig);
+            output.innerHTML += '<p>✅ Firebase app initialized successfully</p>';
+            
+            const auth = getAuth(app);
+            output.innerHTML += '<p>✅ Auth instance created</p>';
+            
+            signInAnonymously(auth)
+                .then((userCredential) => {
+                    output.innerHTML += '<p>✅ Anonymous sign-in successful</p>';
+                    output.innerHTML += `<p>User ID: ${userCredential.user.uid}</p>`;
+                })
+                .catch((error) => {
+                    output.innerHTML += `<p>❌ Sign-in error: ${error.code} - ${error.message}</p>`;
+                });
+                
+        } catch (error) {
+            output.innerHTML += `<p>❌ Firebase initialization error: ${error.code} - ${error.message}</p>`;
+        }
+    </script>
+</body>
+</html>
